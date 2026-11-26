@@ -15,7 +15,6 @@ if ($id > 0) {
     $personagem = $repo->buscarPorId($id);
 }
 
-// Pokémon não encontrado ou não pertence ao usuário logado
 if ($personagem === null || $personagem->getUsuarioId() !== $_SESSION['usuario_id']) {
     header('Location: index.php');
     exit;

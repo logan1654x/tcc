@@ -20,7 +20,6 @@ class Usuario {
         $this->biografia  = $dados['biografia'] ?? null;
     }
 
-    // Getters
     public function getId(): int { return $this->id; }
     public function getNome(): string { return $this->nome; }
     public function getEmail(): string { return $this->email; }  
@@ -29,7 +28,6 @@ class Usuario {
     public function getFotoPerfil(): ?string { return $this->fotoPerfil; }
     public function getBiografia(): ?string { return $this->biografia; }
 
-    // Setters
     public function setId(int $id): void { $this->id = $id; }
     public function setNome(string $nome): void { $this->nome = $nome; }
     public function setEmail(string $email): void { $this->email = $email; }
@@ -37,9 +35,6 @@ class Usuario {
     public function setFotoPerfil(?string $foto): void { $this->fotoPerfil = $foto; }
     public function setBiografia(?string $bio): void { $this->biografia = $bio; }
 
-    /**
-     * Factory method para criar um novo usuário (sem ID)
-     */
     public static function novo(string $nome, string $email, string $senhaHash): self {
         $usuario = new self([]);
         $usuario->nome  = $nome;
@@ -48,9 +43,6 @@ class Usuario {
         return $usuario;
     }
 
-    /**
-     * Altera os dados do usuário
-     */
     public function alterarDados(string $nome, string $email, string $senhaHash): void {
         $this->nome  = $nome;
         $this->email = $email;

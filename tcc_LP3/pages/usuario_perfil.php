@@ -14,12 +14,10 @@ $erro = '';
 $sucesso = '';
 $aba_ativa = $_GET['aba'] ?? 'perfil';
 
-// Processar atualização do perfil (biografia e foto)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'perfil') {
     $biografia = trim($_POST['biografia'] ?? '');
     $foto_path = $usuario->getFotoPerfil();
     
-    // VERIFICAR SE DEVE REMOVER A FOTO
     if (isset($_POST['remover_imagem']) && $_POST['remover_imagem'] === '1') {
         if ($usuario->getFotoPerfil() && file_exists(__DIR__ . '/../' . $usuario->getFotoPerfil())) {
             unlink(__DIR__ . '/../' . $usuario->getFotoPerfil());
@@ -28,7 +26,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['ac
         $sucesso = "Foto removida com sucesso!";
     }
     
-    // Processar upload da nova imagem (só se não tiver removido)
     if (!isset($_POST['remover_imagem']) && isset($_FILES['foto_perfil']) && $_FILES['foto_perfil']['error'] === UPLOAD_ERR_OK) {
         $tipo_arquivo = $_FILES['foto_perfil']['type'];
         $extensoes_permitidas = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
@@ -77,7 +74,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['ac
     }
 }
 
-// Processar atualização de dados da conta (nome e email)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'conta') {
     $nome = trim($_POST['nome'] ?? '');
     $email = trim($_POST['email'] ?? '');
@@ -104,7 +100,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['ac
     }
 }
 
-// Processar atualização de senha
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['acao']) && $_POST['acao'] === 'senha') {
     $senha_atual = $_POST['senha_atual'] ?? '';
     $nova_senha = $_POST['nova_senha'] ?? '';

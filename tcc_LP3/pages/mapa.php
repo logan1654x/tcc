@@ -18,9 +18,6 @@ require_once __DIR__ . '/../includes/auth.php';
 
     <div id="mapa">
 
-        <!-- ==============================
-             IMAGEM DO MAPA
-        =============================== -->
 
         <img
             id="imagem_mapa"
@@ -29,23 +26,14 @@ require_once __DIR__ . '/../includes/auth.php';
         >
 
 
-        <!-- ==============================
-             CAMINHOS
-        =============================== -->
 
         <div id="caminhos"></div>
 
 
-        <!-- ==============================
-             PONTOS
-        =============================== -->
 
         <div id="pontos"></div>
 
 
-        <!-- ==============================
-             PERSONAGEM
-        =============================== -->
 
         <div id="personagem_mapa">
 
@@ -57,9 +45,6 @@ require_once __DIR__ . '/../includes/auth.php';
         </div>
 
 
-        <!-- ==============================
-             INFORMAÇÃO DO BIOMA
-        =============================== -->
 
         <div id="info_bioma">
 
@@ -82,9 +67,6 @@ require_once __DIR__ . '/../includes/auth.php';
         </div>
 
 
-        <!-- ==============================
-             COORDENADAS
-        =============================== -->
 
         <div id="coordenadas">
 
@@ -99,9 +81,6 @@ require_once __DIR__ . '/../includes/auth.php';
         </div>
 
 
-        <!-- ==============================
-             INSTRUÇÕES
-        =============================== -->
 
         <div id="controles_mapa">
 
@@ -116,9 +95,6 @@ require_once __DIR__ . '/../includes/auth.php';
 
 <script>
 
-/* =========================================================
-   CONFIGURAÇÃO DO JOGADOR
-========================================================= */
 
 let jogador = {
 
@@ -129,15 +105,6 @@ let jogador = {
 };
 
 
-/* =========================================================
-   BIOMAS DO MAPA
-=========================================================
-
-   altura = eixo vertical
-
-   distancia = eixo horizontal
-
-========================================================= */
 
 const biomas = [
 
@@ -180,15 +147,6 @@ const biomas = [
 ];
 
 
-/* =========================================================
-   PONTOS DO CAMINHO
-=========================================================
-
-   Estes são os pontos onde o jogador pode ficar.
-
-   Você pode adicionar/remover pontos depois.
-
-========================================================= */
 
 const pontos = [
 
@@ -251,9 +209,6 @@ const pontos = [
 ];
 
 
-/* =========================================================
-   REFERÊNCIAS HTML
-========================================================= */
 
 const personagemElemento =
     document.getElementById("personagem_mapa");
@@ -283,16 +238,10 @@ const botaoFechar =
     document.getElementById("fechar_bioma");
 
 
-/* =========================================================
-   TAMANHO DA GRADE
-========================================================= */
 
 const distanciaEntrePontos = 12;
 
 
-/* =========================================================
-   CONVERTER COORDENADA EM POSIÇÃO NA TELA
-========================================================= */
 
 function obterPosicaoTela(altura, distancia) {
 
@@ -318,9 +267,6 @@ function obterPosicaoTela(altura, distancia) {
     };
 }
 
-/* =========================================================
-   ATUALIZAR POSIÇÃO DO PERSONAGEM
-========================================================= */
 
 function atualizarPersonagem() {
 
@@ -352,9 +298,6 @@ function atualizarPersonagem() {
 }
 
 
-/* =========================================================
-   VERIFICAR SE ESTÁ EM UM BIOMA
-========================================================= */
 
 function verificarBioma() {
 
@@ -383,9 +326,6 @@ function verificarBioma() {
 }
 
 
-/* =========================================================
-   MOSTRAR INFORMAÇÃO DO BIOMA
-========================================================= */
 
 function mostrarBioma(bioma) {
 
@@ -401,10 +341,7 @@ function mostrarBioma(bioma) {
         "block";
 
 
-    /*
-       Guarda o bioma atual
-       para o botão ENTRAR.
-    */
+
 
     infoBioma.dataset.local =
         bioma.local;
@@ -412,9 +349,6 @@ function mostrarBioma(bioma) {
 }
 
 
-/* =========================================================
-   ENTRAR NO BIOMA
-========================================================= */
 
 botaoEntrar.addEventListener("click", function() {
 
@@ -429,9 +363,6 @@ botaoEntrar.addEventListener("click", function() {
     }
 
 
-    /*
-       Pega a partida que já existe.
-    */
 
    let partida =
     JSON.parse(
@@ -439,10 +370,6 @@ botaoEntrar.addEventListener("click", function() {
     );
 
 
-    /*
-       Se ainda não existir uma partida,
-       cria uma.
-    */
 
     if (!partida) {
 
@@ -451,17 +378,11 @@ botaoEntrar.addEventListener("click", function() {
     }
 
 
-    /*
-       Define o bioma escolhido.
-    */
 
     partida.local =
         local;
 
 
-    /*
-       Salva novamente.
-    */
 
     localStorage.setItem(
     "partida_" + <?= (int)$_SESSION['usuario_id'] ?>,
@@ -469,9 +390,6 @@ botaoEntrar.addEventListener("click", function() {
 );
 
 
-    /*
-       Vai para a batalha.
-    */
 
     window.location.href =
         "partida.php";
@@ -479,9 +397,6 @@ botaoEntrar.addEventListener("click", function() {
 });
 
 
-/* =========================================================
-   BOTÃO VOLTAR
-========================================================= */
 
 botaoFechar.addEventListener("click", function() {
 
@@ -491,9 +406,6 @@ botaoFechar.addEventListener("click", function() {
 });
 
 
-/* =========================================================
-   VERIFICAR SE UMA COORDENADA EXISTE
-========================================================= */
 
 function existePonto(altura, distancia) {
 
@@ -509,16 +421,9 @@ function existePonto(altura, distancia) {
 }
 
 
-/* =========================================================
-   MOVIMENTAÇÃO
-========================================================= */
 
 document.addEventListener("keydown", function(event) {
 
-    /*
-       Se o jogador estiver vendo
-       a janela do bioma, não movimenta.
-    */
 
     if (
         infoBioma.style.display === "block"
@@ -536,9 +441,6 @@ document.addEventListener("keydown", function(event) {
         jogador.distancia;
 
 
-    /* ==========================
-       W = CIMA
-    ========================== */
 
     if (
         event.key === "w" ||
@@ -551,9 +453,6 @@ document.addEventListener("keydown", function(event) {
     }
 
 
-    /* ==========================
-       S = BAIXO
-    ========================== */
 
     else if (
         event.key === "s" ||
@@ -566,9 +465,6 @@ document.addEventListener("keydown", function(event) {
     }
 
 
-    /* ==========================
-       A = ESQUERDA
-    ========================== */
 
     else if (
         event.key === "a" ||
@@ -581,9 +477,6 @@ document.addEventListener("keydown", function(event) {
     }
 
 
-    /* ==========================
-       D = DIREITA
-    ========================== */
 
     else if (
         event.key === "d" ||
@@ -602,11 +495,6 @@ document.addEventListener("keydown", function(event) {
 
     }
 
-
-    /*
-       Verifica se existe um ponto
-       nessa direção.
-    */
 
     if (
         existePonto(
@@ -629,9 +517,6 @@ document.addEventListener("keydown", function(event) {
 });
 
 
-/* =========================================================
-   CRIAR OS PONTOS VISUAIS
-========================================================= */
 
 function criarPontos() {
 
@@ -673,9 +558,6 @@ function criarPontos() {
 }
 
 
-/* =========================================================
-   INICIAR MAPA
-========================================================= */
 
 criarPontos();
 

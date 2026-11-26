@@ -11,7 +11,6 @@ $classe = '';
 
 $classes = ['Lutador(a)', 'Atirador(a)', 'Medico(a)', 'Escudeiro(a)'];
 
-// Mapa de imagens por classe (caminho relativo à raiz do projeto)
 $imagensClasses = [
     'Lutador(a)'   => 'assets/classes/Lutador.png',
     'Atirador(a)'  => 'assets/classes/Atirador.png',
@@ -23,7 +22,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome     = trim($_POST['nome'] ?? '');
     $classe   = trim($_POST['classe'] ?? '');
 
-    // Pega o caminho da imagem baseado na classe escolhida
     $caminhoImagem = $imagensClasses[$classe] ?? null;
 
     try {

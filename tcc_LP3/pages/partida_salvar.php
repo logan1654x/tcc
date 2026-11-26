@@ -14,7 +14,6 @@ $usuario_id = $_SESSION['usuario_id'];
 $save = $dados['save'];
 $dif = $dados['dificuldade'];
 
-/* cria a partida */
 $stmt = $conexao->prepare("
     INSERT INTO partida (usuario_id, save, dif)
     VALUES (?, ?, ?)
@@ -26,10 +25,8 @@ $stmt->execute([
     $dif
 ]);
 
-/* pega o ID gerado */
 $idPartida = $conexao->lastInsertId();
 
-/* relaciona os personagens */
 $stmt = $conexao->prepare("
     INSERT INTO partida_personagem
     (ID_partida, ID_personagem)

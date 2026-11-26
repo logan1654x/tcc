@@ -1348,16 +1348,16 @@ textarea#biografia:focus {
   padding: 15px;
   box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.1);
 }
-/* Geral */
+
 body.partida_pag {
     margin: 0;
     padding: 0;
     font-family: Arial, sans-serif;
 }
 #boss_container {
-    position: fixed; /* fica preso na tela */
-    right: 20px;     /* distância da direita */
-    top: 100px;      /* distância do topo */
+    position: fixed; 
+    right: 20px;     
+    top: 100px;      
 
     width: 720px;
     height: 500px;
@@ -1384,15 +1384,15 @@ body.partida_pag {
     flex-direction: column;
     align-items: flex-start;
 
-    gap: 18px;          /* um pouco mais de espaço */
-    padding: 50px 20px 20px 20px; /* aumenta distância do topo */
+    gap: 18px;          
+    padding: 50px 20px 20px 20px; 
 }
-/* Bloco de personagem */
+
 .personagem {
-    width: 290px; /* 250 + ~15% */
+    width: 290px; 
 
     background: rgba(255,255,255,0.8);
-    padding: 23px; /* aumenta proporcionalmente */
+    padding: 23px; 
 
     border-radius: 8px;
     text-align: center;
@@ -1400,14 +1400,14 @@ body.partida_pag {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .personagem img {
-    width: 115px;  /* 100 + 15% */
+    width: 115px;  
     height: 115px;
 
     object-fit: cover;
     display: block;
     margin-bottom: 10px;
 }
-/* Efeito hover individual */
+
 .personagem:hover {
     transform: translateX(10px) translateY(-5px) rotate(-3deg)  scale(1.05);
     box-shadow: 0 8px 20px rgba(0,0,0,0.3);
@@ -1431,13 +1431,13 @@ body.amazonia {
     background-size: cover;
     background-position: center;
 }
-/* Container fixo na parte inferior */
+
 #habilidades-container {
     position: fixed;
-    bottom: 20px; /* distância do rodapé */
+    bottom: 20px; 
     left: 50%;
     transform: translateX(-50%);
-    width: 90%; /* largura total menos margens */
+    width: 90%; 
     max-width: 1200px;
     background: rgba(0, 0, 0, 0.85);
     border-radius: 15px;
@@ -1452,7 +1452,6 @@ body.amazonia {
     z-index: 1000;
 }
 
-/* habilidades dos personagens no retangulo*/
 #habilidades-list {
     list-style: none;
     display: flex;
@@ -1474,14 +1473,12 @@ body.amazonia {
     cursor: pointer;
 }
 
-/* Efeito pra mecher quando passa o mouse */
 #habilidades-list li:hover {
     background: rgba(255, 255, 255, 0.2);
     transform: translateY(-5px);
 }
 
 
-/* barra d vida*/
 #boss_container{
     height: auto;
     display:flex;
@@ -1510,8 +1507,8 @@ body.amazonia {
 
 .barra{
 
-    width:90%;       /* aumenta a barra */
-    height:30px;     /* aumenta a altura */
+    width:90%;      
+    height:30px;   
 
     background:#333;
 
@@ -1568,7 +1565,7 @@ body.amazonia {
     margin-top:8px;
 
 }
-/*efeito do boss*/
+
 #boss_container{
 
     transition: 
@@ -1617,7 +1614,6 @@ body.amazonia {
 
 
 }
-/*parte q mosta a vez d quem ta jogando*/
 
 #turno_container {
 
@@ -1651,7 +1647,6 @@ body.amazonia {
 
 }
 
-/*container dos ataques dos bosses*/
 
 #ataque_boss_container{
 
@@ -1694,9 +1689,6 @@ body.amazonia {
     cursor:pointer;
 
 }
-/* =========================================
-   CONTAINER DOS SAVES
-========================================= */
 
 .containerdosave {
     width: 100%;
@@ -1711,10 +1703,6 @@ body.amazonia {
     box-sizing: border-box;
 }
 
-
-/* =========================================
-   CAIXA DE SAVE
-========================================= */
 
 .caixadosave {
     width: 280px;
@@ -1741,9 +1729,6 @@ body.amazonia {
 }
 
 
-/* =========================================
-   EFEITO AO PASSAR O MOUSE
-========================================= */
 
 .caixadosave:hover {
     transform: translateY(-8px);
@@ -1757,18 +1742,12 @@ body.amazonia {
 }
 
 
-/* =========================================
-   EFEITO AO CLICAR
-========================================= */
 
 .caixadosave:active {
     transform: translateY(-2px) scale(0.98);
 }
 
 
-/* =========================================
-   TEXTO DO SAVE
-========================================= */
 
 .caixadosave span {
     font-size: 26px;
@@ -1782,36 +1761,24 @@ body.amazonia {
 }
 
 
-/* =========================================
-   SAVE 1
-========================================= */
 
 .icone1dascaixasdosave {
     color: #ffffff;
 }
 
 
-/* =========================================
-   SAVE 2
-========================================= */
 
 .icone2dascaixasdosave {
     color: #ffffff;
 }
 
 
-/* =========================================
-   SAVE 3
-========================================= */
 
 .icone3dascaixasdosave {
     color: #ffffff;
 }
 
 
-/* =========================================
-   RESPONSIVIDADE
-========================================= */
 
 @media (max-width: 900px) {
 
@@ -1826,9 +1793,6 @@ body.amazonia {
     }
 }
 
-/* =========================================================
-   MAPA
-========================================================= */
 
 body.mapa_pag,
 body.mapa_pag html {
@@ -1852,9 +1816,6 @@ body.mapa_pag html {
 }
 
 
-/* =========================================================
-   IMAGEM DO MAPA
-========================================================= */
 
 #imagem_mapa {
 
@@ -1874,9 +1835,6 @@ body.mapa_pag html {
 }
 
 
-/* =========================================================
-   CAMINHOS
-========================================================= */
 
 #caminhos {
 
@@ -1890,10 +1848,6 @@ body.mapa_pag html {
 
 }
 
-
-/* =========================================================
-   PONTOS
-========================================================= */
 
 #pontos {
 
@@ -1929,10 +1883,6 @@ body.mapa_pag html {
 }
 
 
-/* =========================================================
-   PERSONAGEM
-========================================================= */
-
 #personagem_mapa {
 
     position: absolute;
@@ -1965,10 +1915,6 @@ body.mapa_pag html {
 }
 
 
-/* =========================================================
-   COORDENADAS
-========================================================= */
-
 #coordenadas {
 
     position: absolute;
@@ -1990,10 +1936,6 @@ body.mapa_pag html {
 
 }
 
-
-/* =========================================================
-   CONTROLES
-========================================================= */
 
 #controles_mapa {
 
@@ -2025,10 +1967,6 @@ body.mapa_pag html {
 
 }
 
-
-/* =========================================================
-   JANELA DO BIOMA
-========================================================= */
 
 #info_bioma {
 
@@ -2130,9 +2068,6 @@ body.mapa_pag html {
     background: #777;
 
 }
-/* ============================================
-   PREVIEW DA CLASSE
-   ============================================ */
 
 .preview-classe {
     display: flex;

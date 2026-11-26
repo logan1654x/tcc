@@ -18,7 +18,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $senha = $_POST['senha'] ?? '';
     $confirmarSenha = $_POST['confirmar_senha'] ?? '';
 
-    // Validações básicas
     if ($nome === '' || $email === '' || $senha === '') {
         $erro = 'Preencha todos os campos.';
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -30,20 +29,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $repo = new UsuarioRepository();
         
-        // Verifica se o e-mail já existe
         $usuarioExistente = $repo->buscarPorEmail($email);
         
         if ($usuarioExistente) {
             $erro = 'Este e-mail já está cadastrado. <a href="login.php">Faça login</a>';
         } else {
             try {
-                // Cria o hash da senha
                 $senhaHash = hash('sha256', $senha);
                 
-                // Insere diretamente no banco de dados (sem e-mail de confirmação)
                 $repo->inserir($nome, $email, $senhaHash);
                 
-                // Redireciona para o login
                 header('Location: login.php');
                 exit;
                 

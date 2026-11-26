@@ -46,14 +46,12 @@ require_once __DIR__ . '/../includes/auth.php';
 </div>
 
 <script>
-    // ===================== VARIÁVEIS GLOBAIS =====================
     let jogadorSelecionado = -1;
     let modoSelecaoAlvo = false;
     let curaPendente = null;
     let ataqueSelecionado = false;
     let danoAtaque = 0;
 
-    // ===================== BATALHA =====================
     let batalha = {
         turno: "jogador",
         bossControlado: false,
@@ -75,7 +73,6 @@ require_once __DIR__ . '/../includes/auth.php';
         jaAgui: [false, false, false]
     };
 
-    // ===================== FUNÇÕES AUXILIARES =====================
     function criarBarraVida(atual, max, tipo) {
         let pct = (atual / max) * 100;
         return `
@@ -194,14 +191,12 @@ require_once __DIR__ . '/../includes/auth.php';
         atualizarVidaJogadores();
         verificarDerrota();
 
-        // Volta o turno para o jogador
         batalha.turno = "jogador";
         batalha.jaAgui = [false, false, false];
         atualizar_contai();
         resetarSelecao();
     }
 
-    // Função auxiliar para resetar seleção de personagem e modo de cura
     function resetarSelecao() {
         jogadorSelecionado = -1;
         modoSelecaoAlvo = false;
@@ -235,7 +230,6 @@ require_once __DIR__ . '/../includes/auth.php';
         document.getElementById("ataque_boss_container").style.display = "block";
     }
 
-    // ===================== FUNÇÕES DE CURA E SELEÇÃO DE ALVO =====================
     function iniciarSelecaoAlvo(nomeHabilidade, quantidadeCura) {
         modoSelecaoAlvo = true;
         curaPendente = { nome: nomeHabilidade, cura: quantidadeCura };
@@ -393,7 +387,6 @@ require_once __DIR__ . '/../includes/auth.php';
         return true;
     }
 
-    // ===================== FUNÇÕES DE ATAQUE =====================
     function ativarAtaqueBoss(dano) {
         ataqueSelecionado = true;
         danoAtaque = dano;
@@ -527,7 +520,6 @@ function mostrarQuizAmbiental(habilidade) {
 function responderQuizAmbiental(indiceEscolhido) {
     const feedback = document.getElementById("quiz_feedback");
 
-    // Impede que o jogador clique em mais de uma resposta.
     document.querySelectorAll("#quiz_opcoes button").forEach(botao => {
         botao.disabled = true;
     });
@@ -608,7 +600,6 @@ function executarHabilidade(habilidade) {
     }
 }
 
-    // ===================== FUNÇÃO PRINCIPAL DE HABILIDADE =====================
     function ver_ação(nome, tipo, dano, cura) {
     if (batalha.turno !== "jogador") {
         alert("Aguarde o turno do boss!");
@@ -635,11 +626,9 @@ function executarHabilidade(habilidade) {
         return;
     }
 
-    // Só depois de validar a habilidade, apresenta o quiz.
     mostrarQuizAmbiental({ nome, tipo, dano, cura });
 }
 
-    // ===================== INICIAR PARTIDA =====================
     async function iniciarPartida() {
       let partida = JSON.parse(
     localStorage.getItem("partida_" + usuarioId)
@@ -819,7 +808,6 @@ bossContainer.innerHTML = `
 
     iniciarPartida();
 
-    // ===================== EVENTOS DO BOSS =====================
     const bossContainer = document.getElementById("boss_container");
 
     bossContainer.addEventListener("click", function(e) {

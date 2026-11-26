@@ -124,10 +124,8 @@ function abrirSave(numeroSave) {
 
     console.log("Save selecionado:", numeroSave);
 
-    // Define qual save está sendo utilizado
     partida.save = numeroSave;
 
-    // Verifica se já existe um save nesse slot
    const saveExistente = localStorage.getItem(
     "partida_save_" + usuarioId + "_" + numeroSave
    );
@@ -143,12 +141,10 @@ function abrirSave(numeroSave) {
     JSON.stringify(partida)
 );
 
-// Vai direto para o mapa
 window.location.href = "mapa.php";
 
     } else {
 
-        // Se não existe, começa uma nova partida
       partida = {
          personagens: [],
          dificuldade: null,
@@ -158,10 +154,8 @@ window.location.href = "mapa.php";
 
         console.log("Novo save criado:", partida);
 
-        // Esconde as caixas de save
         document.querySelector('.containerdosave').style.display = 'none';
 
-        // Mostra a primeira parte da criação
         document.querySelector('.search-bar-container2').style.display = 'block';
 
         document.querySelector('.table-wrapper2').style.display = 'block';
@@ -170,9 +164,6 @@ window.location.href = "mapa.php";
     }
 }
 
-/* ===================================
-   ELEMENTOS
-=================================== */
 
 const searchInput2 =
     document.getElementById('searchInput2');
@@ -200,9 +191,6 @@ const checkboxes =
 
 
 
-/* ===================================
-   PESQUISA
-=================================== */
 
 searchInput2.addEventListener('input', () => {
 
@@ -237,7 +225,6 @@ searchInput2.addEventListener('input', () => {
         
     
 
-    /* BOTÃO LIMPAR */
 
     if(termo.length > 0){
 
@@ -255,9 +242,6 @@ searchInput2.addEventListener('input', () => {
 
 
 
-/* ===================================
-   LIMPAR PESQUISA
-=================================== */
 
 clearSearch2.addEventListener('click', () => {
 
@@ -276,10 +260,6 @@ clearSearch2.addEventListener('click', () => {
 });
 
 
-
-/* ===================================
-   SELECIONAR PERSONAGENS
-=================================== */
 
 const maxSelecionados = 3;
 
@@ -350,7 +330,6 @@ function updateSelectedCharacters() {
 
 </script>
 
-<!-- esconder tabela e barra de pesquisa (segunda parte da crição de partida) -->
   
 
 <div class="but-escolher-dif" style="display: none;">
@@ -367,7 +346,6 @@ function updateSelectedCharacters() {
 
     }
 </script>
-<!-- escolher dificuldade -->
 
 <div class="escolha-dificuldade" style="display: none;">
     <h2>ESCOLHA A DIFICULDADE</h2>
@@ -394,13 +372,11 @@ function createPartida() {
 
     console.log("OBJETO:", partida);
 
-    // Salva o SAVE separado por usuário
     localStorage.setItem(
         "partida_save_" + usuarioId + "_" + partida.save,
         JSON.stringify(partida)
     );
 
-    // Define essa partida como a partida ativa
     localStorage.setItem(
         "partida_" + usuarioId,
         JSON.stringify(partida)

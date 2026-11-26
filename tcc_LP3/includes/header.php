@@ -18,7 +18,6 @@
       <a href="../pages/personagem_create.php">+ Novo personagem</a>
     </nav>
 
-    <!-- Player com playlist -->
     <div class="audio-player">
       <audio id="bgAudio" preload="auto" loop>
         <source src="" type="audio/mpeg">
@@ -43,11 +42,9 @@
             $user = $repoUser->buscarPorId($_SESSION['usuario_id']);
             
             if ($user && $user->getFotoPerfil()) {
-                // Verifica se o arquivo realmente existe no disco
                 $caminho_absoluto = __DIR__ . '/../' . $user->getFotoPerfil();
                 if (file_exists($caminho_absoluto)) {
                     $temFoto = true;
-                    // Caminho relativo para a tag <img> (funciona para pastas dentro de /pages/ e /includes/)
                     $fotoPerfil = '../' . $user->getFotoPerfil();
                 }
             }
@@ -85,7 +82,6 @@
     let tocando = false;
     let nomeMusicaAtual = '';
     
-    // Carregar playlist do servidor
     function carregarPlaylist() {
         fetch('../assets/musicas/listar.php')
             .then(response => response.json())
@@ -104,7 +100,6 @@
             });
     }
     
-    // Atualizar texto do status
     function atualizarStatus() {
         if (tocando) {
             status.innerHTML = `🎵 TOCANDO: ${nomeMusicaAtual}`;
@@ -115,7 +110,6 @@
         }
     }
     
-    // Carregar uma música específica
     function carregarMusica(index) {
         if (playlist.length === 0) return;
         
@@ -124,7 +118,6 @@
         audio.src = musica.caminho;
         audio.load();
         
-        // Mostrar nome da música (sem a extensão)
         nomeMusicaAtual = musica.nome.replace('.mp3', '').replace(/_/g, ' ');
         
         atualizarStatus();
@@ -134,7 +127,6 @@
         }
     }
     
-    // Tocar música
     function tocarMusica() {
         if (playlist.length === 0) return;
         
@@ -142,14 +134,12 @@
         tocando = true;
         atualizarStatus();
         
-        // Salvar estado
         sessionStorage.setItem('audioPlaying', 'true');
         sessionStorage.setItem('musicaAtual', musicaAtual);
         sessionStorage.setItem('playlist', JSON.stringify(playlist.map(m => m.caminho)));
         sessionStorage.setItem('nomeMusica', nomeMusicaAtual);
     }
     
-    // Pausar música
     function pausarMusica() {
         audio.pause();
         tocando = false;
@@ -157,7 +147,6 @@
         sessionStorage.setItem('audioPlaying', 'false');
     }
     
-    // Próxima música
     function proximaMusica() {
         if (playlist.length === 0) return;
         
@@ -168,7 +157,6 @@
         }
     }
     
-    // Música anterior
     function musicaAnterior() {
         if (playlist.length === 0) return;
         
@@ -179,12 +167,10 @@
         }
     }
     
-    // Quando a música terminar, tocar a próxima
     audio.addEventListener('ended', function() {
         proximaMusica();
     });
     
-    // Recuperar estado anterior (para continuar entre páginas)
     function recuperarEstado() {
         const savedPlaying = sessionStorage.getItem('audioPlaying');
         const savedMusica = sessionStorage.getItem('musicaAtual');
@@ -204,7 +190,6 @@
                     audio.src = musica.caminho;
                     audio.load();
                     
-                    // Restaurar o tempo da música
                     if (savedTime) {
                         audio.currentTime = parseFloat(savedTime);
                     }
@@ -229,11 +214,9 @@
             }
         }
         
-        // Se não tem estado salvo, carrega playlist
         carregarPlaylist();
     }
     
-    // Salvar estado antes de sair da página
     function salvarEstado() {
         sessionStorage.setItem('audioTime', audio.currentTime);
         sessionStorage.setItem('audioPlaying', tocando);
@@ -244,7 +227,6 @@
         }
     }
     
-    // Eventos dos botões
     playPauseBtn.onclick = function() {
         if (playlist.length === 0) return;
         
@@ -263,10 +245,8 @@
         musicaAnterior();
     };
     
-    // Salvar antes de sair
     window.addEventListener('beforeunload', salvarEstado);
     
-    // Iniciar
     audio.volume = 0.5;
     recuperarEstado();
 })();

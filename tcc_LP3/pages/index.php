@@ -80,7 +80,6 @@ require_once __DIR__ . '/../includes/header.php';
 <?php endif; ?>
 
 <script>
-// Pesquisa em tempo real
 const searchInput = document.getElementById('searchInput');
 const tableBody = document.getElementById('tableBody');
 const resultCount = document.getElementById('searchResultCount');
@@ -107,7 +106,6 @@ function filterTable() {
         }
     }
     
-    // Mostrar/esconder botão de limpar
     if (searchTerm !== '') {
         clearBtn.style.display = 'flex';
         resultCount.innerHTML = ` ${visibleCount} personagem(ns) encontrado(s)`;
@@ -116,24 +114,20 @@ function filterTable() {
         resultCount.innerHTML = ` Total: ${rows.length} personagem(ns)`;
     }
     
-    // Mostrar mensagem se nenhum resultado
     if (visibleCount === 0 && searchTerm !== '') {
         resultCount.innerHTML = ` Nenhum personagem encontrado para "${searchTerm}"`;
     }
 }
 
-// Limpar pesquisa
 function clearSearch() {
     searchInput.value = '';
     filterTable();
     searchInput.focus();
 }
 
-// Eventos
 searchInput.addEventListener('input', filterTable);
 clearBtn.addEventListener('click', clearSearch);
 
-// Inicializar contador
 filterTable();
 </script>
 
