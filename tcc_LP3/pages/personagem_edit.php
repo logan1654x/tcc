@@ -25,16 +25,26 @@ $classe = $personagem->getClasse();
 
 $classes = ['Lutador(a)', 'Atirador(a)', 'Medico(a)', 'Escudeiro(a)'];
 
+$imagensClasses = [
+    'Lutador(a)'   => 'assets/classes/Lutador.png',
+    'Atirador(a)'  => 'assets/classes/Atirador.png',
+    'Medico(a)'    => 'assets/classes/Medico.png',
+    'Escudeiro(a)' => 'assets/classes/Escudeiro.png',
+];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nome     = trim($_POST['nome'] ?? '');
     $classe   = trim($_POST['classe'] ?? '');
     $caminhoImagem = $personagem->getCaminhoImagem();
     
+    if ($classe !== $personagem->getClasse()) {
+        $caminhoImagem = $imagensClasses[$classe] ?? null;
+    }
+    
     if (isset($_POST['remover_imagem']) && $_POST['remover_imagem'] === '1') {
         if ($personagem->getCaminhoImagem()) {
             $caminho_antigo = __DIR__ . '/../' . $personagem->getCaminhoImagem();
-            if (file_exists($caminho_antigo)) {
+            if (strpos($personagem->getCaminhoImagem(), 'uploads/') === 0 && file_exists($caminho_antigo)) {
                 unlink($caminho_antigo);
             }
         }
@@ -48,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (in_array($tipo_arquivo, $extensoes_permitidas)) {
             if ($personagem->getCaminhoImagem()) {
                 $caminho_antigo = __DIR__ . '/../' . $personagem->getCaminhoImagem();
-                if (file_exists($caminho_antigo)) {
+                if (strpos($personagem->getCaminhoImagem(), 'uploads/') === 0 && file_exists($caminho_antigo)) {
                     unlink($caminho_antigo);
                 }
             }
@@ -108,8 +118,6 @@ require_once __DIR__ . '/../includes/header.php';
       </select>
     </div>
 
-
-  
     <div class="form-actions">
       <button type="submit" class="btn btn-primary">Salvar alterações</button>
       <a href="index.php" class="btn btn-ghost">Cancelar</a>
@@ -117,7 +125,5 @@ require_once __DIR__ . '/../includes/header.php';
 
   </form>
 </div>
-
-
 
 <?php require_once __DIR__ . '/../includes/footer.php'; ?>
