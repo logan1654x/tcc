@@ -590,6 +590,19 @@ function executarHabilidade(habilidade) {
         return;
     }
 
+        if (tipo === "Passiva" || tipo === "passiva") {
+        batalha.jaAgui[jogadorSelecionado] = true;
+
+        atualizarVidaJogadores();
+        atualizar_contai();
+
+        if (batalha.jaAgui.every(agiu => agiu === true)) {
+            setTimeout(() => turnoboss(), 500);
+        }
+
+        return;
+    }
+
     if (tipo === "Controle" || tipo === "controle") {
         aplicarControle(nome);
     }
@@ -692,9 +705,7 @@ bossContainer.innerHTML = `
 
             personagens.forEach((p, index) => {
                 const jogador = batalha.jogadores[index];
-                jogador.nome = p.nome;
-
-                // Passivas aplicadas automaticamente ao carregar a partida
+ 
                 p.habilidades.forEach(h => {
                     if (h.tipo === "Passiva" || h.tipo === "passiva") {
                         batalha.bonusCura += 10;
